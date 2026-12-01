@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agendar horário | Studio Gaby Amorim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#F6EFEA;--sup:#FFFFFF;--texto:#2B211C;--suave:#7A6A5F;--ouro:#A9843A;--ouro-forte:#8C6A27;--ouro-claro:#EFE2C4;--sobre-ouro:#FFFFFF;--linha:#E6D9CE;--erro:#A63D2F;--ok:#4F7A52;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fundo:#1B1613;--sup:#251F1A;--texto:#F3EAE0;--suave:#B9A999;--ouro:#D2AE63;--ouro-forte:#E2C27E;--ouro-claro:#3D3222;--sobre-ouro:#1B1613;--linha:#3A3029;--erro:#E88B7D;--ok:#8DBB8F;color-scheme:dark}}
+:root[data-theme="dark"]{--fundo:#1B1613;--sup:#251F1A;--texto:#F3EAE0;--suave:#B9A999;--ouro:#D2AE63;--ouro-forte:#E2C27E;--ouro-claro:#3D3222;--sobre-ouro:#1B1613;--linha:#3A3029;--erro:#E88B7D;--ok:#8DBB8F;color-scheme:dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 17px/1.55 Jost,system-ui,sans-serif}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;letter-spacing:.01em}
+.topo{text-align:center;padding:40px 20px 26px}
+.selo{width:66px;height:66px;border-radius:50%;border:1.5px solid var(--ouro);display:grid;place-items:center;margin:0 auto 14px;font-family:Marcellus,Georgia,serif;font-size:23px;color:var(--ouro);letter-spacing:.08em}
+.topo h1{font-size:clamp(30px,8vw,42px);margin:0;line-height:1.1}
+.topo p{margin:8px 0 0;color:var(--suave)}
+main{max-width:560px;margin:0 auto;padding:0 18px 40px}
+.passos{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 24px;counter-reset:p}
+.passos li{flex:1;font-size:13px;color:var(--suave);padding-top:10px;border-top:3px solid var(--linha);counter-increment:p}
+.passos li::before{content:counter(p) ". "}
+.passos li.feito{border-color:var(--ouro);color:var(--texto)}
+h2{font-size:27px;margin:0 0 6px;line-height:1.2}
+.dica{color:var(--suave);margin:0 0 18px}
+.opcao{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:16px 18px;margin-bottom:10px;font:inherit;color:inherit;cursor:pointer}
+.opcao:hover{border-color:var(--ouro)}
+.opcao small{display:block;color:var(--suave);font-size:14px}
+.preco{color:var(--ouro-forte);font-weight:600;white-space:nowrap}
+.dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:16px;scroll-snap-type:x mandatory}
+.dia{flex:0 0 auto;width:66px;padding:10px 0;text-align:center;border:1px solid var(--linha);background:var(--sup);border-radius:12px;font:inherit;color:inherit;cursor:pointer;scroll-snap-align:start}
+.dia b{display:block;font-size:21px;font-weight:500;line-height:1.2}
+.dia span{display:block;font-size:12px;color:var(--suave)}
+.dia[aria-pressed="true"]{background:var(--ouro);border-color:var(--ouro);color:var(--sobre-ouro)}
+.dia[aria-pressed="true"] span{color:var(--sobre-ouro)}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+.hora{padding:12px 0;border:1px solid var(--linha);background:var(--sup);border-radius:10px;font:inherit;color:inherit;cursor:pointer}
+.hora:hover{border-color:var(--ouro)}
+label{display:block;font-weight:500;margin:16px 0 6px}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;padding:12px 14px;border:1px solid var(--linha);border-radius:10px;background:var(--sup);color:var(--texto);font:inherit;font-weight:400}
+textarea{min-height:84px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}
+.check input{width:20px;height:20px;margin:3px 0 0;flex:0 0 auto;accent-color:var(--ouro)}
+fieldset{border:none;padding:0;margin:18px 0 0;min-width:0}
+legend{font-weight:500;padding:0;margin-bottom:6px}
+.sn{display:flex;gap:22px}
+.sn label{display:flex;gap:7px;align-items:center;font-weight:400;margin:0}
+.sn input{accent-color:var(--ouro);width:18px;height:18px}
+.ficha{border-top:1px solid var(--linha);margin-top:24px;padding-top:4px}
+.ficha h3{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:22px;margin:18px 0 4px}
+.btn{display:block;width:100%;margin-top:26px;padding:15px;border:none;border-radius:999px;background:var(--ouro);color:var(--sobre-ouro);font:600 17px Jost,system-ui,sans-serif;cursor:pointer}
+.btn.sec{background:transparent;color:var(--texto);border:1px solid var(--linha)}
+.btn:disabled{opacity:.6;cursor:wait}
+.voltar{background:none;border:none;color:var(--suave);font:inherit;padding:0;margin-bottom:16px;cursor:pointer;text-decoration:underline}
+.erro{color:var(--erro);margin:12px 0 0}
+.resumo{background:var(--sup);border:1px solid var(--ouro-claro);border-radius:16px;padding:16px 20px;margin-bottom:6px}
+.resumo p{margin:3px 0}
+.resumo strong{font-weight:600}
+footer{text-align:center;color:var(--suave);font-size:14px;padding:0 20px 32px}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){#tela{animation:entra .25s ease-out}@keyframes entra{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="selo" aria-hidden="true">GA</div>
+  <h1>Studio Gaby Amorim</h1>
+  <p>Agende seu horário em poucos passos</p>
+</header>
+<main>
+  <ol class="passos" id="passos" aria-label="Etapas do agendamento">
+    <li>Serviço</li><li>Profissional</li><li>Horário</li><li>Seus dados</li>
+  </ol>
+  <section id="tela" aria-live="polite"></section>
+</main>
+<footer>Segunda a sábado, das 8h às 20h</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getFirestore, collection, getDocs, query, where, writeBatch, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyBGQxXR9uBcWt9RbATQcFghunmT6LUjvpo",
+  authDomain: "studio-gaby-amorim.firebaseapp.com",
+  projectId: "studio-gaby-amorim",
+  storageBucket: "studio-gaby-amorim.firebasestorage.app",
+  messagingSenderId: "15002549189",
+  appId: "1:15002549189:web:62a52216e83bef9ae8a9ac"
+});
+const db = getFirestore(app);
+
+const ABRE = 8 * 60, FECHA = 20 * 60, PASSO = 30, DIAS = 30;
+const tela = document.getElementById('tela');
+const passos = [...document.querySelectorAll('#passos li')];
+const st = { servicos: [], profs: [], servico: null, prof: null, data: null, hora: null, profFinal: null, ocupados: new Set() };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const hm = m => pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const brl = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const duracao = () => Number(st.servico.duracao) || 60;
+const txtDur = d => d < 60 ? d + ' min' : (d % 60 ? Math.floor(d / 60) + 'h' + pad(d % 60) : d / 60 + 'h');
+const blocos = (ini, d) => Array.from({ length: Math.ceil(d / PASSO) }, (_, i) => ini + i * PASSO);
+const dataBonita = s => { const [a, m, d] = s.split('-').map(Number); return new Date(a, m - 1, d).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }); };
+const marcar = n => passos.forEach((li, i) => li.classList.toggle('feito', i < n));
+const profsDoServico = () => st.profs.filter(p => !p.servicos || !p.servicos.length || p.servicos.includes(st.servico.id));
+
+async function iniciar() {
+  tela.innerHTML = '<p class="dica">Carregando…</p>';
+  try {
+    const [s, p] = await Promise.all([getDocs(collection(db, 'servicos')), getDocs(collection(db, 'profissionais'))]);
+    st.servicos = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(x => x.ativo !== false).sort((a, b) => a.nome.localeCompare(b.nome));
+    st.profs = p.docs.map(d => ({ id: d.id, ...d.data() })).filter(x => x.ativo !== false).sort((a, b) => a.nome.localeCompare(b.nome));
+    telaServico();
+  } catch (e) {
+    console.error(e);
+    tela.innerHTML = '<p class="erro">Não foi possível abrir a agenda. Confira sua internet e recarregue a página.</p>';
+  }
+}
+
+function telaServico() {
+  marcar(1);
+  if (!st.servicos.length) {
+    tela.innerHTML = '<h2>Escolha o serviço</h2><p class="dica">Ainda não há serviços disponíveis para agendar pelo site. Fale com o Studio pelo WhatsApp.</p>';
+    return;
+  }
+  tela.innerHTML = '<h2>Escolha o serviço</h2><p class="dica">Toque no procedimento que você quer agendar.</p>' +
+    st.servicos.map(s => `<button class="opcao" data-id="${esc(s.id)}"><span>${esc(s.nome)}<small>${txtDur(Number(s.duracao) || 60)}</small></span>${s.preco ? `<span class="preco">${brl(s.preco)}</span>` : ''}</button>`).join('');
+  tela.querySelectorAll('.opcao').forEach(b => b.onclick = () => { st.servico = st.servicos.find(s => s.id === b.dataset.id); telaProf(); });
+}
+
+function telaProf() {
+  marcar(2);
+  const lista = profsDoServico();
+  let html = '<button class="voltar" id="volta">Voltar</button><h2>Com quem?</h2>';
+  if (!lista.length) {
+    tela.innerHTML = html + '<p class="dica">Nenhuma profissional está atendendo este serviço pelo site no momento. Fale com o Studio pelo WhatsApp.</p>';
+  } else {
+    html += `<p class="dica">${esc(st.servico.nome)}</p>`;
+    if (lista.length > 1) html += '<button class="opcao" data-id="qualquer"><span>Sem preferência<small>Mostra todos os horários livres</small></span></button>';
+    html += lista.map(p => `<button class="opcao" data-id="${esc(p.id)}"><span>${esc(p.nome)}</span></button>`).join('');
+    tela.innerHTML = html;
+    tela.querySelectorAll('.opcao').forEach(b => b.onclick = () => { st.prof = b.dataset.id; st.data = null; telaHorario(); });
+  }
+  document.getElementById('volta').onclick = telaServico;
+}
+
+function proximosDias() {
+  const dias = [], d = new Date();
+  for (let i = 0; dias.length < DIAS && i < DIAS + 10; i++) {
+    const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
+    if (x.getDay() !== 0) dias.push(x);
+  }
+  return dias;
+}
+
+function telaHorario() {
+  marcar(3);
+  const dias = proximosDias();
+  if (!st.data) st.data = iso(dias[0]);
+  tela.innerHTML = `<button class="voltar" id="volta">Voltar</button><h2>Escolha o dia e o horário</h2><p class="dica">${esc(st.servico.nome)}, ${txtDur(duracao())}</p>
+    <div class="dias" role="group" aria-label="Dias">${dias.map(d => `<button class="dia" data-d="${iso(d)}" aria-pressed="${iso(d) === st.data}"><span>${d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</span></button>`).join('')}</div>
+    <div id="horas"></div>`;
+  document.getElementById('volta').onclick = telaProf;
+  tela.querySelectorAll('.dia').forEach(b => b.onclick = () => {
+    st.data = b.dataset.d;
+    tela.querySelectorAll('.dia').forEach(x => x.setAttribute('aria-pressed', x === b));
+    carregarHoras();
+  });
+  carregarHoras();
+}
+
+function profLivre(m) {
+  if (st.data === iso(new Date())) { const a = new Date(); if (m < a.getHours() * 60 + a.getMinutes() + 30) return null; }
+  const cands = st.prof === 'qualquer' ? profsDoServico() : st.profs.filter(p => p.id === st.prof);
+  return cands.find(p => blocos(m, duracao()).every(b => !st.ocupados.has(p.id + '_' + hm(b)))) || null;
+}
+
+async function carregarHoras() {
+  const box = document.getElementById('horas');
+  const pedido = st.data;
+  box.innerHTML = `<p class="dica">Buscando horários de ${esc(dataBonita(pedido))}…</p>`;
+  try {
+    const snap = await getDocs(query(collection(db, 'ocupados'), where('data', '==', pedido)));
+    if (pedido !== st.data) return;
+    st.ocupados = new Set(snap.docs.map(d => { const x = d.data(); return x.profissionalId + '_' + x.hora; }));
+  } catch (e) {
+    console.error(e);
+    box.innerHTML = '<p class="erro">Não foi possível buscar os horários. Toque no dia de novo para tentar.</p>';
+    return;
+  }
+  const livres = [];
+  for (let m = ABRE; m + duracao() <= FECHA; m += PASSO) if (profLivre(m)) livres.push(m);
+  box.innerHTML = `<p class="dica">${esc(dataBonita(pedido))}</p>` + (livres.length
+    ? `<div class="horas">${livres.map(m => `<button class="hora" data-m="${m}">${hm(m)}</button>`).join('')}</div>`
+    : '<p>Não há horários livres neste dia. Escolha outro dia acima.</p>');
+  box.querySelectorAll('.hora').forEach(b => b.onclick = () => {
+    st.hora = Number(b.dataset.m);
+    st.profFinal = profLivre(st.hora);
+    if (st.profFinal) telaDados();
+  });
+}
+
+const CONDICOES = ['Diabetes', 'Pressão alta', 'Problemas no coração ou marca-passo', 'Epilepsia', 'Problemas de tireoide', 'Problemas de pele (dermatite, psoríase, rosácea)', 'Tendência a queloide', 'Herpes', 'Câncer (atual ou passado)', 'Problemas de coagulação'];
+const simNao = (nome, texto) => `<fieldset><legend>${texto}</legend><div class="sn"><label><input type="radio" name="${nome}" value="Sim"> Sim</label><label><input type="radio" name="${nome}" value="Não"> Não</label></div></fieldset>`;
+
+function telaDados() {
+  marcar(4);
+  const d = duracao();
+  tela.innerHTML = `<button class="voltar" id="volta">Voltar</button><h2>Seus dados</h2>
+  <div class="resumo"><p><strong>${esc(st.servico.nome)}</strong></p><p>${esc(dataBonita(st.data))}, das ${hm(st.hora)} às ${hm(st.hora + d)}</p><p>Com ${esc(st.profFinal.nome)}</p></div>
+  <form id="form" novalidate>
+    <label for="nome">Nome completo</label><input type="text" id="nome" name="nome" autocomplete="name" required>
+    <label for="telefone">WhatsApp com DDD</label><input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(11) 91234-5678" required>
+    <label class="check"><input type="checkbox" name="pular" value="sim" id="pular"> Já preenchi minha ficha em outro agendamento e nada mudou na minha saúde</label>
+    <div class="ficha" id="ficha">
+      <h3>Ficha de anamnese</h3>
+      <p class="dica">Essas informações ajudam a profissional a cuidar de você com segurança. Só a equipe do Studio tem acesso.</p>
+      <label for="nascimento">Data de nascimento</label><input type="date" id="nascimento" name="nascimento">
+      ${simNao('gestante', 'Está grávida ou amamentando?')}
+      <label for="alergias">Tem alergia a algum produto, medicamento ou alimento? Qual?</label><input type="text" id="alergias" name="alergias" placeholder="Se não tiver, deixe em branco">
+      <label for="medicamentos">Usa algum medicamento? Quais?</label><input type="text" id="medicamentos" name="medicamentos" placeholder="Se não usar, deixe em branco">
+      <fieldset><legend>Tem ou já teve alguma destas condições?</legend>${CONDICOES.map(c => `<label class="check"><input type="checkbox" name="condicoes" value="${esc(c)}"> ${esc(c)}</label>`).join('')}</fieldset>
+      <label for="procedimentos">Fez cirurgia ou procedimento estético nos últimos 6 meses? Qual?</label><input type="text" id="procedimentos" name="procedimentos" placeholder="Se não fez, deixe em branco">
+      ${simNao('acidos', 'Usa ácidos na pele ou tomou isotretinoína (Roacutan) no último ano?')}
+      ${simNao('lentes', 'Usa lentes de contato?')}
+      <label for="observacoes">Quer contar mais alguma coisa para a profissional?</label><textarea id="observacoes" name="observacoes"></textarea>
+    </div>
+    <label class="check"><input type="checkbox" name="aceite" value="sim"> Confirmo que as informações são verdadeiras e autorizo o Studio Gaby Amorim a guardá-las para o meu atendimento</label>
+    <p class="erro" id="erro" role="alert"></p>
+    <button class="btn" type="submit">Confirmar agendamento</button>
+  </form>`;
+  document.getElementById('volta').onclick = telaHorario;
+  const pular = document.getElementById('pular'), ficha = document.getElementById('ficha');
+  pular.onchange = () => { ficha.hidden = pular.checked; };
+  document.getElementById('form').onsubmit = confirmar;
+}
+
+async function confirmar(ev) {
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  const erro = document.getElementById('erro');
+  const nome = String(f.get('nome') || '').trim();
+  const tel = String(f.get('telefone') || '').replace(/\D/g, '');
+  erro.textContent = '';
+  if (nome.length < 3) { erro.textContent = 'Escreva seu nome completo.'; return; }
+  if (tel.length < 10 || tel.length > 13) { erro.textContent = 'Confira o número de WhatsApp com DDD.'; return; }
+  if (f.get('aceite') !== 'sim') { erro.textContent = 'Marque a confirmação no final para concluir.'; return; }
+  const pular = f.get('pular') === 'sim';
+  const btn = ev.target.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = 'Confirmando…';
+
+  const prof = st.profFinal, d = duracao(), batch = writeBatch(db);
+  const ag = doc(collection(db, 'agendamentos'));
+  let anamneseId = null;
+  if (!pular) {
+    const an = doc(collection(db, 'anamneses'));
+    anamneseId = an.id;
+    batch.set(an, {
+      nome, telefone: tel,
+      nascimento: f.get('nascimento') || '',
+      gestante: f.get('gestante') || '',
+      alergias: String(f.get('alergias') || '').trim(),
+      medicamentos: String(f.get('medicamentos') || '').trim(),
+      condicoes: f.getAll('condicoes'),
+      procedimentos: String(f.get('procedimentos') || '').trim(),
+      acidos: f.get('acidos') || '',
+      lentes: f.get('lentes') || '',
+      observacoes: String(f.get('observacoes') || '').trim(),
+      agendamentoId: ag.id,
+      criadoEm: serverTimestamp()
+    });
+  }
+  batch.set(ag, {
+    nome, telefone: tel,
+    servicoId: st.servico.id, servicoNome: st.servico.nome, duracao: d,
+    profissionalId: prof.id, profissionalNome: prof.nome,
+    data: st.data, inicio: hm(st.hora), fim: hm(st.hora + d),
+    status: 'confirmado', origem: 'site', anamneseId,
+    criadoEm: serverTimestamp()
+  });
+  blocos(st.hora, d).forEach(b => batch.set(doc(db, 'ocupados', `${prof.id}_${st.data}_${hm(b).replace(':', '')}`), { profissionalId: prof.id, data: st.data, hora: hm(b), agendamentoId: ag.id }));
+
+  try {
+    await batch.commit();
+    telaPronto(nome);
+  } catch (e) {
+    console.error(e);
+    btn.disabled = false; btn.textContent = 'Confirmar agendamento';
+    erro.textContent = e.code === 'permission-denied'
+      ? 'Esse horário acabou de ser reservado por outra pessoa. Toque em Voltar e escolha outro.'
+      : 'Não foi possível confirmar. Confira sua internet e tente de novo.';
+  }
+}
+
+function telaPronto(nome) {
+  passos.forEach(li => li.classList.add('feito'));
+  const d = duracao();
+  tela.innerHTML = `<h2>Horário confirmado</h2><p class="dica">Obrigada, ${esc(nome.split(' ')[0])}! Te esperamos no Studio.</p>
+  <div class="resumo"><p><strong>${esc(st.servico.nome)}</strong></p><p>${esc(dataBonita(st.data))}, das ${hm(st.hora)} às ${hm(st.hora + d)}</p><p>Com ${esc(st.profFinal.nome)}</p></div>
+  <p class="dica" style="margin-top:16px">Se precisar remarcar ou cancelar, fale com o Studio pelo WhatsApp.</p>
+  <button class="btn sec" id="outro">Agendar outro horário</button>`;
+  document.getElementById('outro').onclick = () => { Object.assign(st, { servico: null, prof: null, data: null, hora: null, profFinal: null }); telaServico(); };
+  window.scrollTo({ top: 0 });
+}
+
+iniciar();
+</script>
+</body>
+</html>
