@@ -4,21 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agendar horário | Studio Gaby Amorim</title>
+<link rel="icon" type="image/png" href="emblema.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital@1&family=Jost:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet">
 <style>
-:root{--fundo:#F6EFEA;--sup:#FFFFFF;--texto:#2B211C;--suave:#7A6A5F;--ouro:#A9843A;--ouro-forte:#8C6A27;--ouro-claro:#EFE2C4;--sobre-ouro:#FFFFFF;--linha:#E6D9CE;--erro:#A63D2F;--ok:#4F7A52;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fundo:#1B1613;--sup:#251F1A;--texto:#F3EAE0;--suave:#B9A999;--ouro:#D2AE63;--ouro-forte:#E2C27E;--ouro-claro:#3D3222;--sobre-ouro:#1B1613;--linha:#3A3029;--erro:#E88B7D;--ok:#8DBB8F;color-scheme:dark}}
-:root[data-theme="dark"]{--fundo:#1B1613;--sup:#251F1A;--texto:#F3EAE0;--suave:#B9A999;--ouro:#D2AE63;--ouro-forte:#E2C27E;--ouro-claro:#3D3222;--sobre-ouro:#1B1613;--linha:#3A3029;--erro:#E88B7D;--ok:#8DBB8F;color-scheme:dark}
+:root{--fundo:#FFF9F7;--sup:#FFFFFF;--texto:#2B211C;--suave:#7A6A5F;--ouro:#B48D3E;--ouro-forte:#8C6A27;--ouro-claro:#F4DAD6;--rosa:#D9A3A1;--sobre-ouro:#FFFFFF;--linha:#F0DFDB;--erro:#A63D2F;--ok:#4F7A52;color-scheme:light;--capa:url(capa.jpg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fundo:#1B1613;--sup:#251F1A;--texto:#F3EAE0;--suave:#B9A999;--ouro:#D2AE63;--ouro-forte:#E2C27E;--ouro-claro:#4A3433;--rosa:#E2B0AE;--sobre-ouro:#1B1613;--linha:#3A3029;--erro:#E88B7D;--ok:#8DBB8F;color-scheme:dark}}
+:root[data-theme="dark"]{--fundo:#1B1613;--sup:#251F1A;--texto:#F3EAE0;--suave:#B9A999;--ouro:#D2AE63;--ouro-forte:#E2C27E;--ouro-claro:#4A3433;--rosa:#E2B0AE;--sobre-ouro:#1B1613;--linha:#3A3029;--erro:#E88B7D;--ok:#8DBB8F;color-scheme:dark}
 *{box-sizing:border-box}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;background:var(--fundo);color:var(--texto);font:400 17px/1.55 Jost,system-ui,sans-serif}
 h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;letter-spacing:.01em}
-.topo{text-align:center;padding:40px 20px 26px}
-.selo{width:66px;height:66px;border-radius:50%;border:1.5px solid var(--ouro);display:grid;place-items:center;margin:0 auto 14px;font-family:Marcellus,Georgia,serif;font-size:23px;color:var(--ouro);letter-spacing:.08em}
-.topo h1{font-size:clamp(30px,8vw,42px);margin:0;line-height:1.1}
-.topo p{margin:8px 0 0;color:var(--suave)}
+.topo{text-align:center;padding:0 20px 26px}
+.capa{position:relative;margin:0 -20px;height:clamp(240px,72vw,420px);background:var(--capa) center 28%/cover no-repeat}
+.capa::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(to bottom,transparent,var(--fundo))}
+.marca{position:relative;margin-top:-58px}
+.selo{width:116px;height:116px;display:block;margin:0 auto 14px;filter:drop-shadow(0 6px 14px rgba(140,106,39,.18))}
+.studio{margin:0;font-size:13px;letter-spacing:.42em;padding-left:.42em;color:var(--ouro-forte);font-weight:400}
+.topo h1{font-family:Cardo,Georgia,serif;font-style:italic;font-size:clamp(38px,10vw,52px);margin:2px 0 0;line-height:1.1;color:var(--ouro-forte)}
+.dra{margin:8px 0 0;color:var(--suave);font-size:15px}
+.chamada{margin:14px 0 0;color:var(--texto)}
+.redes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.redes a{display:inline-flex;gap:8px;align-items:center;padding:9px 16px;border-radius:999px;border:1px solid var(--rosa);color:var(--texto);text-decoration:none;font-size:15px;background:var(--sup)}
+.redes svg{width:18px;height:18px;flex:0 0 auto}
 main{max-width:560px;margin:0 auto;padding:0 18px 40px}
 .passos{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 24px;counter-reset:p}
 .passos li{flex:1;font-size:13px;color:var(--suave);padding-top:10px;border-top:3px solid var(--linha);counter-increment:p}
@@ -66,9 +75,24 @@ footer{text-align:center;color:var(--suave);font-size:14px;padding:0 20px 32px}
 </head>
 <body>
 <header class="topo">
-  <div class="selo" aria-hidden="true">GA</div>
-  <h1>Studio Gaby Amorim</h1>
-  <p>Agende seu horário em poucos passos</p>
+  <div class="capa" role="img" aria-label="Dra. Gabrielly Amorim no Studio"></div>
+  <div class="marca">
+    <svg class="selo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Logo Studio Gaby Amorim"><defs><linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#E6C77F"/><stop offset=".5" stop-color="#C9A24A"/><stop offset="1" stop-color="#9E7A2F"/></linearGradient></defs><circle cx="200" cy="200" r="196" fill="#F4DAD6"/>
+<circle cx="200" cy="200" r="193.06" fill="none" stroke="url(#ouro)" stroke-width="5.88"/>
+<circle cx="200" cy="200" r="176.4" fill="none" stroke="url(#ouro)" stroke-width="1.56"/>
+<path d="M245.05 208.02Q246.23 208.02 246.23 209.68Q246.23 211.34 245.05 211.98Q242.16 213.16 239.10 214.02Q236.05 214.88 233.48 216.27Q227.58 219.49 227.58 226.67V261.51Q227.58 263.86 216.27 267.83Q204.96 271.80 197.89 273.62Q164.77 281.76 138.72 271.90Q108.82 260.43 96.38 230.85Q90.17 216.06 90.17 201.43Q90.17 186.80 93.06 176.83Q101.85 146.39 129.93 129.99Q148.26 119.27 168.47 119.27Q188.67 119.27 211.40 127.41Q215.58 128.91 216.11 128.91H217.40L221.69 127.84H224.36Q225.54 127.84 225.54 129.02V164.72Q225.54 166.75 223.19 166.75H222.76Q220.72 166.54 219.97 161.29Q219.76 160.21 219.65 159.68Q208.93 126.13 174.42 126.13Q146.76 126.13 130.31 147.03Q113.85 167.93 113.85 196.76Q113.85 225.60 130.42 247.73Q146.98 269.87 175.92 269.87Q190.82 269.87 200.46 265.26Q204.21 263.43 206.25 260.65V231.28Q206.25 221.31 200.57 216.65Q194.89 211.98 179.67 211.98Q178.49 211.98 178.49 210.00Q178.49 208.02 179.67 208.02Z" fill="url(#ouro)"/>
+<path d="M159.43 273.19Q159.43 270.19 161.68 270.19H164.04Q168.11 270.19 170.26 268.63Q172.40 267.08 177.76 260.06Q183.12 253.04 192.71 240.60Q202.31 228.17 212.01 215.52Q221.71 202.87 231.30 190.33Q240.89 177.79 249.74 166.27Q258.58 154.75 266.35 144.62Q274.12 134.49 277.66 129.88Q281.20 125.27 282.86 123.93Q284.52 122.59 286.99 122.59H289.77Q292.88 122.59 293.74 124.25Q294.60 125.91 294.70 128.38L297.81 258.40Q298.13 267.40 308.85 269.54Q311.75 270.19 314.43 270.19H319.14Q320.54 270.19 320.54 271.80V272.97Q320.54 274.48 319.03 274.48H252.47Q250.97 274.48 250.97 273.30V271.26Q250.97 270.19 253.65 270.19Q256.33 270.19 259.28 269.97Q262.23 269.76 264.26 269.33Q271.98 268.04 274.34 264.94Q276.70 261.83 277.55 259.04Q278.84 254.97 278.84 247.46L278.09 216.59V214.66Q278.09 209.95 272.41 209.95H229.32Q225.03 209.95 222.35 213.59Q216.88 220.99 211.26 228.17Q205.63 235.35 202.20 239.91Q198.77 244.46 197.38 246.39Q195.98 248.32 194.80 250.36Q192.12 254.97 192.12 259.58Q192.12 264.19 196.14 267.19Q200.16 270.19 206.70 270.19H211.95Q213.35 270.19 213.35 271.37Q212.92 274.05 212.33 274.26Q211.74 274.48 210.67 274.48H161.47Q159.43 274.48 159.43 273.19ZM277.66 196.55 276.48 148.53Q276.48 145.64 275.41 145.64Q274.23 145.74 272.19 148.53Q270.16 151.32 265.87 157.00Q261.58 162.68 256.44 169.22Q245.08 183.79 240.25 190.17Q235.43 196.55 234.89 197.25Q234.36 197.94 233.82 198.69Q232.43 200.62 232.43 201.27Q232.43 201.91 232.96 201.91H272.52Q274.87 201.91 276.27 200.46Q277.66 199.02 277.66 196.55Z" fill="#D9A3A1" opacity=".95"/>
+<path d="M301.92,84.36 Q305.80,98.11 319.56,102.0 Q305.80,105.88 301.92,119.64 Q298.03,105.88 284.28,102.0 Q298.03,98.11 301.92,84.36Z" fill="url(#ouro)"/><path d="M329.36,124.54 Q331.30,131.41 338.18,133.36 Q331.30,135.30 329.36,142.18 Q327.41,135.30 320.54,133.36 Q327.41,131.41 329.36,124.54Z" fill="url(#ouro)"/></svg>
+    <p class="studio">STUDIO</p>
+    <h1>Gaby Amorim</h1>
+    <p class="dra">Dra. Gabrielly Amorim<br>Biomédica Esteta, CRBM&nbsp;54054</p>
+    <p class="chamada">Agende seu horário em poucos passos</p>
+    <div class="redes">
+      <a href="https://wa.me/5511948160244" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19l1.3-3.6A8 8 0 1 1 8.6 18.7L4 19z" stroke-linejoin="round"/></svg>WhatsApp</a>
+      <a href="https://instagram.com/dragabriellyamorim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Instagram</a>
+    </div>
+  </div>
 </header>
 <main>
   <ol class="passos" id="passos" aria-label="Etapas do agendamento">
@@ -125,7 +149,7 @@ async function iniciar() {
 function telaServico() {
   marcar(1);
   if (!st.servicos.length) {
-    tela.innerHTML = '<h2>Escolha o serviço</h2><p class="dica">Ainda não há serviços disponíveis para agendar pelo site. Fale com o Studio pelo WhatsApp.</p>';
+    tela.innerHTML = '<h2>Escolha o serviço</h2><p class="dica">Ainda não há serviços disponíveis para agendar pelo site. <a href="https://wa.me/5511948160244" target="_blank" rel="noopener" style="color:var(--ouro-forte)">Fale com o Studio pelo WhatsApp</a>.</p>';
     return;
   }
   tela.innerHTML = '<h2>Escolha o serviço</h2><p class="dica">Toque no procedimento que você quer agendar.</p>' +
@@ -138,7 +162,7 @@ function telaProf() {
   const lista = profsDoServico();
   let html = '<button class="voltar" id="volta">Voltar</button><h2>Com quem?</h2>';
   if (!lista.length) {
-    tela.innerHTML = html + '<p class="dica">Nenhuma profissional está atendendo este serviço pelo site no momento. Fale com o Studio pelo WhatsApp.</p>';
+    tela.innerHTML = html + '<p class="dica">Nenhuma profissional está atendendo este serviço pelo site no momento. <a href="https://wa.me/5511948160244" target="_blank" rel="noopener" style="color:var(--ouro-forte)">Fale com o Studio pelo WhatsApp</a>.</p>';
   } else {
     html += `<p class="dica">${esc(st.servico.nome)}</p>`;
     if (lista.length > 1) html += '<button class="opcao" data-id="qualquer"><span>Sem preferência<small>Mostra todos os horários livres</small></span></button>';
@@ -302,7 +326,9 @@ function telaPronto(nome) {
   const d = duracao();
   tela.innerHTML = `<h2>Horário confirmado</h2><p class="dica">Obrigada, ${esc(nome.split(' ')[0])}! Te esperamos no Studio.</p>
   <div class="resumo"><p><strong>${esc(st.servico.nome)}</strong></p><p>${esc(dataBonita(st.data))}, das ${hm(st.hora)} às ${hm(st.hora + d)}</p><p>Com ${esc(st.profFinal.nome)}</p></div>
-  <p class="dica" style="margin-top:16px">Se precisar remarcar ou cancelar, fale com o Studio pelo WhatsApp.</p>
+  <p class="dica" style="margin-top:16px">O endereço do Studio é enviado pelo WhatsApp. Toque no botão abaixo para avisar que agendou e receber a localização.</p>
+  <a class="btn" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/5511948160244?text=${encodeURIComponent(`Olá! Acabei de agendar ${st.servico.nome} para ${dataBonita(st.data)}, às ${hm(st.hora)}, com ${st.profFinal.nome}. Meu nome é ${nome}.`)}">Avisar no WhatsApp e receber o endereço</a>
+  <p class="dica" style="margin-top:16px">Para remarcar ou cancelar, fale com o Studio pelo WhatsApp.</p>
   <button class="btn sec" id="outro">Agendar outro horário</button>`;
   document.getElementById('outro').onclick = () => { Object.assign(st, { servico: null, prof: null, data: null, hora: null, profFinal: null }); telaServico(); };
   window.scrollTo({ top: 0 });
